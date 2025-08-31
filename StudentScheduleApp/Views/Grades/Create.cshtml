@@ -1,0 +1,44 @@
+﻿@model StudentScheduleApp.Models.Grades
+
+@{
+    ViewData["Title"] = "Додати оцінку";
+    var students = ViewData["Students"] as List<StudentScheduleApp.Models.AppUser>;
+    var schedules = ViewData["Schedules"] as List<StudentScheduleApp.Models.Schedule>;
+}
+
+<h2>Додати оцінку</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Учень</label>
+        <select asp-for="StudentId" class="form-control">
+            @foreach (var s in students)
+            {
+                <option value="@s.Id">@s.FirstName @s.LastName</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Предмет</label>
+        <select asp-for="LessonInstanceId" class="form-control">
+            @foreach (var sch in schedules)
+            {
+                <option value="@sch.Id">@sch.Subject</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Оцінка</label>
+        <input asp-for="Score" class="form-control" type="number" />
+    </div>
+
+    <div class="form-group">
+        <label>Коментар</label>
+        <textarea asp-for="Comment" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Зберегти</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

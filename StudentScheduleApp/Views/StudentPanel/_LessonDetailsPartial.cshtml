@@ -1,0 +1,14 @@
+﻿@model StudentScheduleApp.Models.Schedule
+
+<div class="card">
+    <div class="card-header">
+        Деталі уроку
+    </div>
+    <div class="card-body">
+        <p><strong>Предмет:</strong> @Model.SubjectName</p>
+        <p><strong>Викладач:</strong> @Model.TeacherFullName</p>
+        <p><strong>Аудиторія:</strong> @Model.ClassroomInfo</p>
+        <p><strong>Час:</strong> @Model.Time</p>
+        <p><strong>День:</strong> @Model.Day</p>
+    </div>
+</div>

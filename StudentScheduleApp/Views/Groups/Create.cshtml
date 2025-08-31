@@ -1,0 +1,18 @@
+﻿@model StudentScheduleApp.Models.Group
+
+@{
+    ViewData["Title"] = "Створити групу";
+}
+
+<h1>Створити групу</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">Назва групи</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-success">Створити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

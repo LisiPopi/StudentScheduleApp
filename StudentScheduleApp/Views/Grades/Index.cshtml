@@ -1,0 +1,40 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Grades>
+
+@{
+    ViewData["Title"] = "Оцінки";
+}
+
+<h2>Список оцінок</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Додати оцінку</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Учень</th>
+            <th>Предмет</th>
+            <th>Оцінка</th>
+            <th>Коментар</th>
+            <th>Дата</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student.FirstName @item.Student.LastName</td>
+                <td>@item.SubjectName</td>
+                <td>@item.Score</td>
+                <td>@item.Comment</td>
+                <td>@item.LessonDate.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

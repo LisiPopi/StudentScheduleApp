@@ -1,0 +1,50 @@
+﻿@model List<StudentScheduleApp.Models.Student>
+@{
+    var schedule = ViewBag.Schedule as StudentScheduleApp.Models.Schedule;
+    var date = (DateTime)ViewBag.Date;
+    var absences = ViewBag.Absences as List<StudentScheduleApp.Models.Absence>;
+}
+
+<h3>Пропуски на @date.ToString("dd.MM.yyyy") для групи @schedule.Group.Name</h3>
+
+<form asp-action="ManageAbsences" method="post">
+    <input type="hidden" name="scheduleId" value="@schedule.Id" />
+    <input type="hidden" name="date" value="@date.ToString("yyyy-MM-dd")" />
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Відсутній</th>
+                <th>Опоздание (минут)</th>
+                <th>Причина</th>
+                <th>Извинить</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var student = Model[i];
+                var absence = absences.FirstOrDefault(a => a.StudentId == student.Id);
+
+                <tr>
+                    <td>@student.FirstName @student.LastName</td>
+                    <td>
+                        <input type="checkbox" name="isAbsent[@i]" value="true" @(absence?.IsAbsent == true ? "checked" : "") />
+                        <input type="hidden" name="studentIds[@i]" value="@student.Id" />
+                    </td>
+                    <td>
+                        <input type="number" name="lateMinutes[@i]" value="@(absence?.LateMinutes ?? 0)" class="form-control" min="0" />
+                    </td>
+                    <td>
+                        <input type="text" name="reasons[@i]" value="@(absence?.Reason ?? "")" class="form-control" />
+                    </td>
+                    <td>
+                        <input type="checkbox" name="isExcused[@i]" value="true" @(absence?.IsExcused == true ? "checked" : "") />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+</form>

@@ -1,0 +1,15 @@
+﻿@model StudentScheduleApp.Models.Classroom
+@{
+    ViewData["Title"] = "Видалити клас";
+}
+
+<h1>Видалити клас</h1>
+
+<h3>Ви впевнені, що хочете видалити клас: <strong>@Model.Name</strong>?</h3>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Видалити" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

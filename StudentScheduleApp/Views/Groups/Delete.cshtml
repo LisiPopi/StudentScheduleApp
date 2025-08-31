@@ -1,0 +1,15 @@
+﻿@model StudentScheduleApp.Models.Group
+
+@{
+    ViewData["Title"] = "Видалити групу";
+}
+
+<h1>Видалити групу</h1>
+
+<h3>Ви впевнені, що хочете видалити групу <strong>@Model.Name</strong>?</h3>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

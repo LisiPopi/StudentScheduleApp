@@ -1,0 +1,51 @@
+﻿@model StudentScheduleApp.Models.Grades
+
+@{
+    ViewData["Title"] = "Редагувати оцінку";
+    var students = ViewData["Students"] as List<StudentScheduleApp.Models.AppUser>;
+    var schedules = ViewData["Schedules"] as List<StudentScheduleApp.Models.Schedule>;
+}
+
+<h2>Редагувати оцінку</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Учень</label>
+        <select asp-for="StudentId" class="form-control">
+            @foreach (var s in students)
+            {
+                <option value="@s.Id" selected="@(Model.StudentId.ToString() == s.Id.ToString())">@s.FirstName @s.LastName</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Предмет</label>
+        <select asp-for="LessonInstanceId" class="form-control">
+            @foreach (var sch in schedules)
+            {
+                <option value="@sch.Id" selected="@(Model.LessonInstanceId == sch.Id)">@sch.Subject</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Оцінка</label>
+        <input asp-for="Score" class="form-control" type="number" />
+    </div>
+
+    <div class="form-group">
+        <label>Коментар</label>
+        <textarea asp-for="Comment" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Дата</label>
+        <input asp-for="LessonDate" class="form-control" type="date" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-success">Зберегти</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

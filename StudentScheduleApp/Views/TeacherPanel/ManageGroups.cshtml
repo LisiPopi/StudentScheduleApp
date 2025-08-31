@@ -1,0 +1,31 @@
+﻿@model List<string>
+
+@{
+    ViewData["Title"] = "Керування групами";
+}
+
+<h2>Керування групами</h2>
+
+<a asp-controller="TeacherPanel" asp-action="Dashboard" class="btn btn-secondary">⬅ Повернутись до панелі</a>
+
+<hr />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Назва групи</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Model)
+        {
+            <tr>
+                <td>@group</td>
+                <td>
+                    <a asp-action="ManageStudents" asp-route-group="@group" class="btn btn-primary">Переглянути студентів</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

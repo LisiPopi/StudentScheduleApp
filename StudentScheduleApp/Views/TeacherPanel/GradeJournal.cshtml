@@ -1,0 +1,110 @@
+﻿@model StudentScheduleApp.Models.GradeJournalViewModel
+@{
+    var groups = ViewBag.Groups as List<StudentScheduleApp.Models.Group>;
+    var subjects = ViewBag.Subjects as List<StudentScheduleApp.Models.Subject>;
+    string selectedGroup = ViewBag.SelectedGroup as string;
+    int? selectedSubjectId = ViewBag.SelectedSubjectId as int?;
+}
+
+<h2>Журнал оцінок</h2>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <form method="get" asp-action="GradeJournal">
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Група:</label>
+                    <select name="selectedGroup" class="form-select" onchange="this.form.submit()">
+                        <option value="">-- Оберіть групу --</option>
+                        @foreach (var g in groups)
+                        {
+                            if (g.Name == selectedGroup)
+                            {
+                                <option value="@g.Name" selected>@g.Name</option>
+                            }
+                            else
+                            {
+                                <option value="@g.Name">@g.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label>Предмет:</label>
+                    <select name="selectedSubjectId" class="form-select" onchange="this.form.submit()">
+                        <option value="">-- Всі предмети --</option>
+                        @foreach (var s in subjects)
+                        {
+                            if (selectedSubjectId.HasValue && s.Id == selectedSubjectId.Value)
+                            {
+                                <option value="@s.Id" selected>@s.Name</option>
+                            }
+                            else
+                            {
+                                <option value="@s.Id">@s.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@if (Model.Students.Any() && !string.IsNullOrEmpty(selectedGroup))
+{
+    var filteredGrades = Model.Grades
+        .Where(g => g.LessonInstance.Schedule.Group.Name == selectedGroup &&
+                   (!selectedSubjectId.HasValue || g.LessonInstance.Schedule.SubjectId == selectedSubjectId.Value))
+        .ToList();
+
+    var dates = filteredGrades.Select(g => g.LessonInstance.Date)
+                              .Distinct()
+                              .OrderBy(d => d)
+                              .ToList();
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Студент</th>
+                @foreach (var date in dates)
+                {
+                    <th>@date.ToString("dd.MM.yyyy")</th>
+                }
+                <th>Середня оцінка</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>@student.FirstName @student.LastName</td>
+                    @{
+                        double total = 0;
+                        int count = 0;
+                    }
+                    @foreach (var date in dates)
+                    {
+                        var grade = filteredGrades.FirstOrDefault(g => g.StudentId == student.Id && g.LessonInstance.Date == date);
+                        if (grade != null)
+                        {
+                            total += grade.Score;
+                            count++;
+                            <td>@grade.Score</td>
+                        }
+                        else
+                        {
+                            <td>-</td>
+                        }
+                    }
+                    <td>@(count > 0 ? (total / count).ToString("0.00") : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Оберіть групу та предмет для відображення оцінок.</div>
+}

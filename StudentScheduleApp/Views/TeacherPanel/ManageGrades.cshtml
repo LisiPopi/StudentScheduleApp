@@ -1,0 +1,41 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Grades>
+@{
+    var lesson = ViewBag.Lesson as StudentScheduleApp.Models.LessonInstance;
+}
+
+<h2>Оцінки за @lesson.Date.ToString("dd.MM.yyyy")</h2>
+<p>Група: @lesson.Schedule.Group.Name</p>
+
+@if (!Model.Any())
+{
+    <p>Оцінок немає.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Оцінка</th>
+                <th>Коментар</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var grade in Model)
+            {
+                <tr>
+                    <td>@grade.Student.FullName</td>
+                    <td>@grade.Score</td>
+                    <td>@grade.Comment</td>
+                    <td>
+                        <form asp-action="DeleteGrade" method="post" style="display:inline;">
+                            <input type="hidden" name="gradeId" value="@grade.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

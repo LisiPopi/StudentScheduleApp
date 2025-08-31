@@ -1,0 +1,25 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.AppUser>
+
+<h2>Вчителі</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Відділ</th>
+            <th>Предмет</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var teacher in Model.Cast<StudentScheduleApp.Models.Teacher>())
+        {
+            <tr>
+                <td>@teacher.FirstName</td>
+                <td>@teacher.LastName</td>
+                <td>@teacher.Email</td>
+                <td>@teacher.Department</td>
+            </tr>
+        }
+    </tbody>
+</table>

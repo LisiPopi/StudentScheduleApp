@@ -1,0 +1,42 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Schedule>
+
+@{
+    ViewData["Title"] = "Розклад занять";
+}
+
+<h1>Розклад занять</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Додати нове заняття</a>
+</p>
+
+<table class="table table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Група</th>
+            <th>День</th>
+            <th>Час</th>
+            <th>Предмет</th>
+            <th>Викладач</th>
+            <th>Аудиторія</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.GroupName</td>
+                <td>@item.Day</td>
+                <td>@item.Time</td>
+                <td>@item.Subject</td>
+                <td>@(item.Teacher?.FullName ?? "Не вказано")</td>
+                <td>@(item.Classroom?.Name ?? "Не вказано")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

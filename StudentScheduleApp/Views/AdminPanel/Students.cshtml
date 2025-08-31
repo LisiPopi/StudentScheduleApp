@@ -1,0 +1,26 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.StudentViewModel>
+
+<h2>Студенти</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Група</th>
+            <th>Курс</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.Email</td>
+                <td>@student.GroupName</td>
+                <td>@student.Course</td>
+            </tr>
+        }
+    </tbody>
+</table>

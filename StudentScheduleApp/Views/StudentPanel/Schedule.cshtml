@@ -1,0 +1,164 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.LessonInstance>
+
+@{
+    ViewData["Title"] = "Розклад";
+
+    var dayOrder = new Dictionary<string, int>
+    {
+        { "Понеділок", 1 },
+        { "Вівторок", 2 },
+        { "Середа", 3 },
+        { "Четвер", 4 },
+        { "П’ятниця", 5 }
+    };
+
+    // Список дней недели на текущую неделю
+    var days = Model
+        .Select(li => li.Date.DayOfWeek switch
+        {
+            DayOfWeek.Monday => "Понеділок",
+            DayOfWeek.Tuesday => "Вівторок",
+            DayOfWeek.Wednesday => "Середа",
+            DayOfWeek.Thursday => "Четвер",
+            DayOfWeek.Friday => "П’ятниця",
+            _ => null
+        })
+        .Where(d => d != null)
+        .Distinct()
+        .OrderBy(d => dayOrder[d])
+        .ToList();
+
+    // Список уникальных слотов: дата + время
+    var timeSlots = Model
+        .Select(li => new { li.Date, li.Schedule.StartTime })
+        .Distinct()
+        .OrderBy(t => t.Date)
+        .ThenBy(t => t.StartTime)
+        .ToList();
+}
+
+<h2>📅 Розклад групи @ViewBag.GroupName</h2>
+<h5>@ViewBag.StartOfWeek – @ViewBag.EndOfWeek</h5>
+
+<div class="mb-3">
+    <a class="btn btn-outline-primary" href="@Url.Action("Schedule", new { weekOffset = ViewBag.WeekOffset - 1 })">← Попередній тиждень</a>
+    <a class="btn btn-outline-primary" href="@Url.Action("Schedule", new { weekOffset = ViewBag.WeekOffset + 1 })">Наступний тиждень →</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Час</th>
+                @foreach (var day in days)
+                {
+                    <th>@day</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var slot in timeSlots)
+            {
+                <tr>
+                    <td>@slot.StartTime.ToString(@"hh\:mm")</td>
+                    @foreach (var day in days)
+                    {
+                        var lessons = Model
+                        .Where(li => (li.Date.DayOfWeek switch
+                        {
+                            DayOfWeek.Monday => "Понеділок",
+                            DayOfWeek.Tuesday => "Вівторок",
+                            DayOfWeek.Wednesday => "Середа",
+                            DayOfWeek.Thursday => "Четвер",
+                            DayOfWeek.Friday => "П’ятниця",
+                            _ => null
+                        }) == day
+                        && li.Schedule.StartTime == slot.StartTime
+                        && li.Date == slot.Date)
+                        .ToList();
+
+                        if (lessons.Any())
+                        {
+                            <td>
+                                @foreach (var li in lessons)
+                                {
+                                    var subjectShort = (li.Schedule.Subject?.Name ?? "").Substring(0, Math.Min(3, (li.Schedule.Subject?.Name ?? "").Length));
+                                    var teacherShort = li.Schedule.Teacher?.FullName != null
+                                    ? string.Join("", li.Schedule.Teacher.FullName.Split(' ').Select(n => n[0]))
+                                    : "??";
+                                    var room = li.Schedule.Classroom?.Name ?? "-";
+                                    var color = li.IsCancelled ? "#dc3545" : (li.Schedule.Color ?? "#0d6efd");
+
+                                    <button class="btn btn-sm w-100 mb-1"
+                                            style="background-color:@color; color:white; text-decoration:@(li.IsCancelled ? "line-through" : "none");"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#lessonModal"
+                                            data-subject="@li.Schedule.Subject?.Name"
+                                            data-teacher="@li.Schedule.Teacher?.FullName"
+                                            data-classroom="@room"
+                                            data-start="@li.Schedule.StartTime.ToString(@"hh\:mm")"
+                                            data-end="@li.Schedule.EndTime.ToString(@"hh\:mm")"
+                                            data-type="@li.LessonType">
+                                        <strong>@subjectShort.ToUpper()</strong><br />
+                                        <small>
+                                            @teacherShort.ToUpper() • @room
+                                            @if (li.LessonType != StudentScheduleApp.Models.LessonType.Лекція)
+                                            {
+                                                <span class="badge bg-warning text-dark">@li.LessonType</span>
+                                            }
+                                            @if (li.IsCancelled)
+                                            {
+                                                <span class="badge bg-danger">Відмінено</span>
+                                            }
+                                        </small>
+                                    </button>
+                                }
+                            </td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal fade" id="lessonModal" tabindex="-1" aria-labelledby="lessonModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lessonModalLabel">Деталі уроку</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Предмет:</strong> <span id="modalSubject"></span></p>
+                <p><strong>Викладач:</strong> <span id="modalTeacher"></span></p>
+                <p><strong>Аудиторія:</strong> <span id="modalClassroom"></span></p>
+                <p><strong>Час:</strong> <span id="modalStart"></span> – <span id="modalEnd"></span></p>
+                <p><strong>Тип:</strong> <span id="modalType"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрити</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var lessonModal = document.getElementById('lessonModal');
+        lessonModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            document.getElementById('modalSubject').textContent = button.getAttribute('data-subject') || "-";
+            document.getElementById('modalTeacher').textContent = button.getAttribute('data-teacher') || "-";
+            document.getElementById('modalClassroom').textContent = button.getAttribute('data-classroom') || "-";
+            document.getElementById('modalStart').textContent = button.getAttribute('data-start') || "-";
+            document.getElementById('modalEnd').textContent = button.getAttribute('data-end') || "-";
+            document.getElementById('modalType').textContent = button.getAttribute('data-type') || "-";
+        });
+    </script>
+}

@@ -1,0 +1,34 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Absence>
+
+<h2>🚫 Мої пропуски</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Предмет</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Причина</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var absence in Model)
+        {
+            <tr>
+                <td>@absence.Schedule.Subject.Name</td>
+                <td>@absence.Date.ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (absence.LateMinutes.HasValue && absence.LateMinutes.Value > 0)
+                    {
+                        <span>⏱ Запізнення на @absence.LateMinutes хв.</span>
+                    }
+                    else
+                    {
+                        <span>🚫 Пропуск</span>
+                    }
+                </td>
+                <td>@absence.Reason</td>
+            </tr>
+        }
+    </tbody>
+</table>

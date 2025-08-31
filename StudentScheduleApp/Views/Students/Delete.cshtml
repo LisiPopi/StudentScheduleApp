@@ -1,0 +1,20 @@
+﻿@model StudentScheduleApp.Models.StudentViewModel
+
+@{
+    ViewData["Title"] = "Підтвердження видалення";
+}
+
+<h1>Видалення студента</h1>
+
+<h3>Ви впевнені, що хочете видалити цього студента?</h3>
+
+<div>
+    <h4>@Model.FirstName @Model.LastName</h4>
+    <p>Email: @Model.Email</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

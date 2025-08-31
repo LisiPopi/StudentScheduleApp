@@ -1,0 +1,33 @@
+﻿@model StudentScheduleApp.Models.Grades
+
+@{
+    ViewData["Title"] = "Видалити оцінку";
+}
+
+<h2>Видалити оцінку</h2>
+
+<div>
+    <h4>Ви впевнені, що хочете видалити цю оцінку?</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Учень</dt>
+        <dd class="col-sm-9">@Model.Student.FirstName @Model.Student.LastName</dd>
+
+        <dt class="col-sm-3">Предмет</dt>
+        <dd class="col-sm-9">@Model.SubjectName</dd>
+
+        <dt class="col-sm-3">Оцінка</dt>
+        <dd class="col-sm-9">@Model.Score</dd>
+
+        <dt class="col-sm-3">Коментар</dt>
+        <dd class="col-sm-9">@Model.Comment</dd>
+
+        <dt class="col-sm-3">Дата</dt>
+        <dd class="col-sm-9">@Model.LessonDate.ToString("dd.MM.yyyy")</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

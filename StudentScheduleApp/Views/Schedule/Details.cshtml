@@ -1,0 +1,52 @@
+﻿@model StudentScheduleApp.Models.Schedule
+
+@{
+    ViewData["Title"] = "Деталі заняття";
+}
+
+<h2>Деталі заняття</h2>
+
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-3">Група</dt>
+        <dd class="col-sm-9">@Model.GroupName</dd>
+
+        <dt class="col-sm-3">День</dt>
+        <dd class="col-sm-9">@Model.Day</dd>
+
+        <dt class="col-sm-3">Час</dt>
+        <dd class="col-sm-9">@Model.Time</dd>
+
+        <dt class="col-sm-3">Предмет</dt>
+        <dd class="col-sm-9">@Model.SubjectName</dd>
+
+        <dt class="col-sm-3">Викладач</dt>
+        <dd class="col-sm-9">@Model.TeacherFullName</dd>
+
+        <dt class="col-sm-3">Аудиторія</dt>
+        <dd class="col-sm-9">@Model.ClassroomInfo</dd>
+
+        <dt class="col-sm-3">Тип заняття</dt>
+        <dd class="col-sm-9">@Model.LessonType</dd>
+
+        <dt class="col-sm-3">Статус</dt>
+        <dd class="col-sm-9">
+            @if (Model.IsCancelled)
+            {
+                <span class="text-danger">❌ Скасовано</span>
+            }
+            else
+            {
+                <span class="text-success">✅ Заплановано</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3">Нотатки</dt>
+        <dd class="col-sm-9">@Model.Notes</dd>
+    </dl>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">✏️ Редагувати</a>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Назад</a>
+</p>

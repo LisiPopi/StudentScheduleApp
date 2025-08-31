@@ -1,0 +1,77 @@
+﻿@model StudentScheduleApp.Models.Schedule
+
+<div class="mb-3">
+    <label asp-for="GroupId" class="form-label"></label>
+    <select asp-for="GroupId" class="form-select" asp-items="ViewBag.Groups">
+        <option value="">-- Оберіть групу --</option>
+    </select>
+    <span asp-validation-for="GroupId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Day" class="form-label"></label>
+    <select asp-for="Day" class="form-select">
+        <option value="">-- Оберіть день --</option>
+        <option value="Понеділок">Понеділок</option>
+        <option value="Вівторок">Вівторок</option>
+        <option value="Середа">Середа</option>
+        <option value="Четвер">Четвер</option>
+        <option value="П'ятниця">П'ятниця</option>
+    </select>
+    <span asp-validation-for="Day" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="StartTime" class="form-label"></label>
+    <input asp-for="StartTime" type="time" class="form-control" />
+    <span asp-validation-for="StartTime" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="EndTime" class="form-label"></label>
+    <input asp-for="EndTime" type="time" class="form-control" />
+    <span asp-validation-for="EndTime" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="SubjectId" class="form-label"></label>
+    <select asp-for="SubjectId" class="form-select" asp-items="ViewBag.Subjects">
+        <option value="">-- Оберіть предмет --</option>
+    </select>
+    <span asp-validation-for="SubjectId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="TeacherId" class="form-label"></label>
+    <select asp-for="TeacherId" class="form-select" asp-items="ViewBag.Teachers">
+        <option value="">-- Оберіть викладача --</option>
+    </select>
+    <span asp-validation-for="TeacherId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ClassroomId" class="form-label"></label>
+    <select asp-for="ClassroomId" class="form-select" asp-items="ViewBag.Classrooms">
+        <option value="">-- Оберіть аудиторію --</option>
+    </select>
+    <span asp-validation-for="ClassroomId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="LessonType" class="form-label"></label>
+    <select asp-for="LessonType" class="form-select">
+        @foreach (var type in Enum.GetValues(typeof(StudentScheduleApp.Models.LessonType)))
+        {
+            if (type.ToString() != "Контрольна") // исключаем
+            {
+                <option value="@type">@type</option>
+            }
+        }
+    </select>
+    <span asp-validation-for="LessonType" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Notes" class="form-label"></label>
+    <textarea asp-for="Notes" class="form-control"></textarea>
+</div>

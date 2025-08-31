@@ -1,0 +1,25 @@
+﻿@model StudentScheduleApp.Models.Group
+
+@{
+    ViewData["Title"] = "Деталі групи";
+}
+
+<h1>Група: @Model.Name</h1>
+
+<h3>Студенти в групі:</h3>
+
+@if (Model.Students != null && Model.Students.Any())
+{
+    <ul>
+        @foreach (var student in Model.Students)
+        {
+            <li>@student.FullName (@student.Email)</li>
+        }
+    </ul>
+}
+else
+{
+    <p>У цій групі ще немає студентів.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

@@ -1,0 +1,79 @@
+﻿@model List<Schedule>
+
+@{
+    ViewData["Title"] = "Редагування розкладу";
+
+    // Правильний порядок днів
+    var dayOrder = new Dictionary<string, int>
+    {
+        { "Понеділок", 1 },
+        { "Вівторок", 2 },
+        { "Середа", 3 },
+        { "Четвер", 4 },
+        { "П’ятниця", 5 }
+    };
+
+    // Сортуємо модель перед виведенням
+    var sortedModel = Model
+        .OrderBy(s => dayOrder.ContainsKey(s.Day) ? dayOrder[s.Day] : 99)
+        .ThenBy(s => s.Time)
+        .ToList();
+}
+
+<h2>Редагування розкладу</h2>
+
+@if (ViewBag.TeacherName != null)
+{
+    <div class="alert alert-info mb-3">
+        Викладач: <strong>@ViewBag.TeacherName</strong>
+    </div>
+}
+
+@if (User.IsInRole("Teacher"))
+{
+    <a asp-controller="Schedule" asp-action="Create" class="btn btn-success mb-3">
+        Додати нове заняття
+    </a>
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Група</th>
+            <th>День</th>
+            <th>Час</th>
+            <th>Предмет</th>
+            <th>Аудиторія</th>
+            <th>Тип заняття</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var schedule in sortedModel)
+        {
+            <tr>
+                <td>@schedule.GroupName</td>
+                <td>@schedule.Day</td>
+                <td>@schedule.Time</td>
+                <td>@(schedule.Subject?.Name ?? "Не вказано")</td>
+                <td>@(schedule.Classroom?.Name ?? "Не вказано")</td>
+                <td>@schedule.LessonType</td>
+                <td>
+                    <a asp-controller="TeacherPanel"
+                       asp-action="LessonInstances"
+                       asp-route-scheduleId="@schedule.Id"
+                       class="btn btn-success btn-sm">
+                        Перейти до занять
+                    </a>
+                    <a asp-controller="Schedule"
+                       asp-action="Edit"
+                       asp-route-id="@schedule.Id"
+                       asp-route-returnUrl="@Url.Action("EditSchedule", "TeacherPanel")"
+                       class="btn btn-warning btn-sm">Редагувати</a>
+                    <a asp-controller="Schedule" asp-action="Delete" asp-route-id="@schedule.Id"
+                       class="btn btn-danger btn-sm">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

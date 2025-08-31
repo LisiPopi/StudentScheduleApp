@@ -1,0 +1,55 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Schedule>
+
+@{
+    ViewData["Title"] = "Розклад";
+}
+
+<h2>Розклад</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Додати заняття</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Група</th>
+            <th>День</th>
+            <th>Час</th>
+            <th>Предмет</th>
+            <th>Викладач</th>
+            <th>Аудиторія</th>
+            <th>Тип</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="background-color:@item.Color">
+                <td>@item.GroupName</td>
+                <td>@item.Day</td>
+                <td>@item.Time</td>
+                <td>@item.SubjectName</td>
+                <td>@item.TeacherFullName</td>
+                <td>@item.ClassroomInfo</td>
+                <td>@item.LessonType</td>
+                <td>
+                    @if (item.IsCancelled)
+                    {
+                        <span class="text-danger fw-bold">❌ Скасовано</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">✅ Заплановано</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">✏️ Редагувати</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">🗑 Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

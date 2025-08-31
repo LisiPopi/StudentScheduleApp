@@ -1,0 +1,24 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Grades>
+
+<h2>📘 Мої оцінки</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Предмет</th>
+            <th>Дата</th>
+            <th>Оцінка</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var grade in Model)
+        {
+            <tr>
+                <td>@grade.LessonInstance.Schedule.Subject.Name</td>
+                <td>@grade.LessonInstance.Date.ToString("dd.MM.yyyy")</td>
+                <td>@grade.Score</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

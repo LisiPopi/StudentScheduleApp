@@ -1,0 +1,15 @@
+﻿@model StudentScheduleApp.Models.Subject
+@{
+    ViewData["Title"] = "Додати предмет";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @await Html.PartialAsync("_FormFields")
+    <div class="form-group mt-3">
+        <input type="submit" value="Додати" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </div>
+</form>

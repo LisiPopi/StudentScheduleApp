@@ -1,0 +1,22 @@
+﻿@model StudentScheduleApp.Models.Schedule
+
+@{
+    ViewData["Title"] = "Видалити заняття";
+}
+
+<h2>Видалити заняття</h2>
+
+<h4>Ви впевнені, що хочете видалити цей запис?</h4>
+
+<div class="card p-3">
+    <p><b>Предмет:</b> @Model.SubjectName</p>
+    <p><b>Група:</b> @Model.GroupName</p>
+    <p><b>День:</b> @Model.Day</p>
+    <p><b>Час:</b> @Model.Time</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">🗑 Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Назад</a>
+</form>

@@ -1,0 +1,70 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.LessonInstance>
+@{
+    var schedule = ViewBag.Schedule as StudentScheduleApp.Models.Schedule;
+    var startOfWeek = (DateTime)ViewBag.StartOfWeek;
+    var endOfWeek = (DateTime)ViewBag.EndOfWeek;
+    var prevWeek = (DateTime)ViewBag.PreviousWeek;
+    var nextWeek = (DateTime)ViewBag.NextWeek;
+}
+
+<h2>Уроки з @schedule.Subject.Name</h2>
+<p>Група: @schedule.Group.Name</p>
+<p>Тиждень: @startOfWeek.ToString("dd.MM.yyyy") - @endOfWeek.ToString("dd.MM.yyyy")</p>
+
+<div class="mb-3">
+    <a asp-action="LessonInstances" asp-route-scheduleId="@schedule.Id" asp-route-week="@prevWeek.ToString("yyyy-MM-dd")" class="btn btn-secondary">Попередній тиждень</a>
+    <a asp-action="LessonInstances" asp-route-scheduleId="@schedule.Id" asp-route-week="@nextWeek.ToString("yyyy-MM-dd")" class="btn btn-secondary">Наступний тиждень</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Примітки</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="3" class="text-center">Уроків немає</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var lesson in Model)
+            {
+                <tr>
+                    <td>@lesson.Date.ToString("dd.MM.yyyy")</td>
+                    <td>@lesson.Notes</td>
+                    <td>
+                        <a asp-action="CreateGrade" asp-route-lessonInstanceId="@lesson.Id" class="btn btn-success btn-sm">Виставити оцінки</a>
+                        <a asp-action="ManageGrades" asp-route-lessonInstanceId="@lesson.Id" class="btn btn-info btn-sm">Видалити оцінки</a>
+                        <a asp-action="ManageAbsences" asp-route-scheduleId="@lesson.ScheduleId" asp-route-date="@lesson.Date.ToString("yyyy-MM-dd")" class="btn btn-warning btn-sm">Пропуски</a>
+
+                        <!-- Форма для оновлення -->
+                        <form asp-action="UpdateLessonInstance" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@lesson.Id" />
+
+                            <div class="form-check form-switch d-inline-block me-2">
+                                <input class="form-check-input" type="checkbox" name="IsCancelled" value="true" @(lesson.IsCancelled ? "checked" : "") />
+                                <label class="form-check-label">Скасовано</label>
+                            </div>
+
+                            <select name="LessonType" class="form-select d-inline-block me-2" style="width:auto;">
+                                <option value="Лекція" selected="@(lesson.LessonType == StudentScheduleApp.Models.LessonType.Лекція)">Лекція</option>
+                                <option value="Практика" selected="@(lesson.LessonType == StudentScheduleApp.Models.LessonType.Практика)">Практика</option>
+                                <option value="Лабораторна" selected="@(lesson.LessonType == StudentScheduleApp.Models.LessonType.Лабораторна)">Лабораторна</option>
+                                <option value="Контрольна" selected="@(lesson.LessonType == StudentScheduleApp.Models.LessonType.Контрольна)">Контрольна</option>
+                            </select>
+
+
+                            <button type="submit" class="btn btn-primary btn-sm">Зберегти</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

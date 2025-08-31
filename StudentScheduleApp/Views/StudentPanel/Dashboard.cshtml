@@ -1,0 +1,49 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.Schedule>
+
+@{
+    ViewData["Title"] = "Головна панель";
+}
+
+<h2>📊 Моя головна панель</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Привіт, @ViewBag.StudentName!</h5>
+        <p class="card-text">
+            <strong>Група:</strong> @ViewBag.GroupName<br>
+            <strong>Кількість оцінок:</strong> @ViewBag.GradesCount<br>
+            <strong>Середній бал:</strong> @ViewBag.AverageGrade
+        </p>
+    </div>
+</div>
+
+<h3>📆 Мій розклад</h3>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Розклад ще не доданий або група не вказана</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Предмет</th>
+                <th>День</th>
+                <th>Час</th>
+                <th>Викладач</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Subject</td>
+                    <td>@item.Day</td>
+                    <td>@item.Time</td>
+                    <td>@(item.Teacher?.FullName ?? "Не вказано")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,42 @@
+﻿@model List<StudentScheduleApp.Models.Student>
+@{
+    var lesson = ViewBag.Lesson as StudentScheduleApp.Models.LessonInstance;
+    if (lesson == null)
+    {
+        <div class="alert alert-danger">Урок не знайдено.</div>
+        return;
+    }
+}
+
+<h2>Виставлення оцінок для @lesson.Schedule.Subject.Name</h2>
+<p>Група: @lesson.Schedule.Group.Name</p>
+<p>Дата: @lesson.Date.ToString("dd.MM.yyyy")</p>
+
+<form asp-action="CreateGrade" method="post">
+    <input type="hidden" name="lessonInstanceId" value="@lesson.Id" />
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Студент</th>
+                <th>Оцінка</th>
+                <th>Коментар</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@Model[i].FirstName @Model[i].LastName</td>
+                    <td>
+                        <input type="hidden" name="studentIds" value="@Model[i].Id" />
+                        <input type="number" name="scores" class="form-control" min="1" max="12" />
+                    </td>
+                    <td>
+                        <input type="text" name="comments" class="form-control" placeholder="Необов'язково" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Зберегти оцінки</button>
+</form>

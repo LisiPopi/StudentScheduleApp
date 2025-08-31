@@ -1,0 +1,38 @@
+﻿@model IEnumerable<StudentScheduleApp.Models.TeacherViewModel>
+
+@{
+    ViewData["Title"] = "Вчителі";
+}
+
+<h1>Вчителі</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Додати вчителя</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Логін</th>
+            <th>Дія</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var teacher in Model)
+        {
+            <tr>
+                <td>@teacher.FirstName</td>
+                <td>@teacher.LastName</td>
+                <td>@teacher.Email</td>
+                <td>@teacher.UserName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@teacher.Id" class="btn btn-sm btn-warning">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@teacher.Id" class="btn btn-sm btn-danger">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

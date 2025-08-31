@@ -1,0 +1,40 @@
+﻿@model List<StudentScheduleApp.Models.Student>
+
+@{
+    ViewData["Title"] = "Керування студентами";
+}
+
+<h2>Керування студентами</h2>
+
+@if (ViewBag.SelectedGroup != null)
+{
+    <div class="alert alert-info">
+        Студенти групи: <strong>@ViewBag.SelectedGroup</strong>
+    </div>
+}
+
+<p>
+    <a asp-controller="TeacherPanel" asp-action="ManageGroups" class="btn btn-secondary">Повернутись до списку груп</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th>Група</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.Email</td>
+                <td>@student.Group?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

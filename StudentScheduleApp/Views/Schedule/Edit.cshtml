@@ -1,0 +1,17 @@
+﻿@model StudentScheduleApp.Models.Schedule
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+    @await Html.PartialAsync("_FormFields", Model)
+    <div class="mb-3">
+        <input type="submit" value="Зберегти" class="btn btn-primary" />
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Index" asp-controller="Schedule" class="btn btn-secondary">⬅ Назад</a>
+        }
+        else if (User.IsInRole("Teacher"))
+        {
+            <a asp-action="EditSchedule" asp-controller="TeacherPanel" class="btn btn-secondary">⬅ Назад</a>
+        }
+    </div>
+</form>
